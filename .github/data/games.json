@@ -647,6 +647,13 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/466130/header.jpg"
     },
     {
+      "name": "VRChat",
+      "hours": "3h",
+      "appId": "438100",
+      "storeUrl": "https://store.steampowered.com/app/438100",
+      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/header.jpg"
+    },
+    {
       "name": "《战地风云 5》",
       "hours": "3h",
       "appId": "1238810",
@@ -827,13 +834,6 @@
       "appId": "1191210",
       "storeUrl": "https://store.steampowered.com/app/1191210",
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1191210/header.jpg"
-    },
-    {
-      "name": "VRChat",
-      "hours": "1h",
-      "appId": "438100",
-      "storeUrl": "https://store.steampowered.com/app/438100",
-      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/header.jpg"
     },
     {
       "name": "城市：天际线",
