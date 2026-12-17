@@ -556,6 +556,13 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1304930/header.jpg"
     },
     {
+      "name": "VRChat",
+      "hours": "8h",
+      "appId": "438100",
+      "storeUrl": "https://store.steampowered.com/app/438100",
+      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/header.jpg"
+    },
+    {
       "name": "Tomb Raider Game of the Year",
       "hours": "8h",
       "appId": "203160",
@@ -645,13 +652,6 @@
       "appId": "466130",
       "storeUrl": "https://store.steampowered.com/app/466130",
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/466130/header.jpg"
-    },
-    {
-      "name": "VRChat",
-      "hours": "3h",
-      "appId": "438100",
-      "storeUrl": "https://store.steampowered.com/app/438100",
-      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/header.jpg"
     },
     {
       "name": "《战地风云 5》",
