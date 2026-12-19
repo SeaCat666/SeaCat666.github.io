@@ -304,6 +304,13 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/304930/header.jpg"
     },
     {
+      "name": "VRChat",
+      "hours": "28h",
+      "appId": "438100",
+      "storeUrl": "https://store.steampowered.com/app/438100",
+      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/header.jpg"
+    },
+    {
       "name": "底特律：变人",
       "hours": "28h",
       "appId": "1222140",
@@ -386,13 +393,6 @@
       "appId": "4000",
       "storeUrl": "https://store.steampowered.com/app/4000",
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4000/header.jpg"
-    },
-    {
-      "name": "VRChat",
-      "hours": "20h",
-      "appId": "438100",
-      "storeUrl": "https://store.steampowered.com/app/438100",
-      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/header.jpg"
     },
     {
       "name": "蜘蛛侠：迈尔斯",
