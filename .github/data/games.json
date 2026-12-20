@@ -269,6 +269,13 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/header.jpg"
     },
     {
+      "name": "VRChat",
+      "hours": "35h",
+      "appId": "438100",
+      "storeUrl": "https://store.steampowered.com/app/438100",
+      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/header.jpg"
+    },
+    {
       "name": "人类一败涂地",
       "hours": "33h",
       "appId": "477160",
@@ -302,13 +309,6 @@
       "appId": "304930",
       "storeUrl": "https://store.steampowered.com/app/304930",
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/304930/header.jpg"
-    },
-    {
-      "name": "VRChat",
-      "hours": "28h",
-      "appId": "438100",
-      "storeUrl": "https://store.steampowered.com/app/438100",
-      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/header.jpg"
     },
     {
       "name": "底特律：变人",
