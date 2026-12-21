@@ -161,23 +161,23 @@ test('spaces public listing and new detail requests to reduce Steam burst rate l
   assert.ok(pauses.every(ms => ms >= 5_000), 'Public requests must be spaced by at least five seconds');
 });
 
-test('uses a new screenshot background image from its listing anchor without requesting details', async () => {
+test('ignores listing wallpaper thumbnails and fetches the full screenshot from details', async () => {
   const html = listing([{ appid: '20', fileid: '101', desc: 'new background' }], { end: true })
     .replace('<div class="imgWallItem">', '<div class="imgWallItem" style="background-image: url(\'https://images.steamusercontent.com/ugc/123/ABC/?imw=640&amp;imh=360\');">');
   const { fetchText, calls } = fixture({ 1: html }, { 101: detail('101') });
   const result = await fetchScreenshotSnapshot({ steamId, fetchText, pause: noPause });
-  assert.equal(calls.length, 1, 'No screenshot detail page should be requested');
+  assert.equal(calls.length, 2, 'Detail page must be requested for the full-size image');
   assert.deepEqual(result.index, [{ appid: '20', fileid: '101', desc: 'new background' }]);
-  assert.equal(result.cache['101'], `https://images.steamusercontent.com/ugc/123/ABC/?${display}`);
+  assert.equal(result.cache['101'], `https://images.steamusercontent.com/ugc/101/HASH/?${display}`);
 });
 
-test('uses a new screenshot img src from the approved legacy Steam image CDN', async () => {
+test('reads the original image from detail even when the listing offers a legacy CDN thumbnail', async () => {
   const html = listing([{ fileid: '101' }], { end: true })
     .replace('</a>', '<img style="width:100%" src="https://steamuserimages-a.akamaihd.net/ugc/123/ABC/?imw=1024&amp;imh=576"></a>');
   const { fetchText, calls } = fixture({ 1: html }, { 101: detail('101') });
   const result = await fetchScreenshotSnapshot({ steamId, fetchText, pause: noPause });
-  assert.equal(calls.length, 1);
-  assert.equal(result.shots['10'][0].url, `https://steamuserimages-a.akamaihd.net/ugc/123/ABC/?${display}`);
+  assert.equal(calls.length, 2);
+  assert.equal(result.shots['10'][0].url, `https://images.steamusercontent.com/ugc/101/HASH/?${display}`);
 });
 
 test('preserves an existing cached original image even when the listing has a different thumbnail base', async () => {

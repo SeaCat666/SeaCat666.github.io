@@ -121,6 +121,23 @@ function largeImage(html) {
   return `${decodeEntities(image).split('?')[0]}?${DISPLAY}`;
 }
 
+const MONTHS = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
+
+// 截图详情页的 Posted 时间（如 "Oct 11 @ 6:56am" / "Oct 11, 2025 @ 6:56am"），转成 ISO 字符串按时间排序用。
+export function postedTime(html) {
+  const text = [...html.matchAll(/detailsStatRight">([^<]+)</g)]
+    .map(match => decodeEntities(match[1]))
+    .find(value => /(?:am|pm)$/i.test(value.trim()));
+  const match = text?.trim().match(/^([A-Z][a-z]{2}) (\d{1,2})(?:, (\d{4}))? @ (\d{1,2}):(\d{2})(am|pm)$/);
+  if (!match) return undefined;
+  const [, mon, day, year, hour, minute, ampm] = match;
+  const hours = Number(hour) % 12 + (ampm.toLowerCase() === 'pm' ? 12 : 0);
+  const now = new Date();
+  let date = new Date(Date.UTC(Number(year ?? now.getUTCFullYear()), MONTHS[mon] - 1, Number(day), hours, Number(minute)));
+  if (!year && date.getTime() > now.getTime() + 2 * 86400000) date = new Date(Date.UTC(date.getUTCFullYear() - 1, date.getUTCMonth(), date.getUTCDate(), hours, Number(minute)));
+  return date.toISOString().replace(/\.\d{3}Z$/, 'Z');
+}
+
 /**
  * Build one complete public screenshot snapshot. The caller commits returned data
  * only after this resolves; failures never mutate input objects or write files.
@@ -131,18 +148,19 @@ export async function fetchScreenshotSnapshot({ steamId, index = [], cache = {},
   if (!Array.isArray(index) || !cache || typeof cache !== 'object' || Array.isArray(cache)) throw new TypeError('Invalid Steam screenshot cache');
   const nextIndex = [];
   const seen = new Set();
-  const listingImages = new Map();
+  const previousByFile = new Map(index.map(item => [String(item.fileid), item]));
   // A generous guard prevents a changed Steam page from causing an endless job.
   // Reaching it is a failure, never a successful partial snapshot.
   let complete = false;
   for (let page = 1; page <= 10_000; page++) {
     const html = await requestText(`https://steamcommunity.com/profiles/${steamId}/screenshots/?p=${page}`, fetchText, pause);
-    const { items, end, images } = parseListing(html, String(steamId));
+    const { items, end } = parseListing(html, String(steamId));
     for (const item of items) {
       if (seen.has(item.fileid)) throw new Error('Incomplete Steam pagination: duplicate or repeated screenshot page');
       seen.add(item.fileid);
+      const previous = previousByFile.get(item.fileid);
+      if (previous?.time) item.time = previous.time;
       nextIndex.push(item);
-      if (images.has(item.fileid)) listingImages.set(item.fileid, images.get(item.fileid));
     }
     if (end) { complete = true; break; }
     await pause(REQUEST_GAP_MS);
@@ -153,14 +171,19 @@ export async function fetchScreenshotSnapshot({ steamId, index = [], cache = {},
   const nextCache = {};
   const shots = {};
   for (const item of nextIndex) {
-    let url = cache[item.fileid] || listingImages.get(item.fileid);
+    // 列表页背景图只是 200x112 缩略图，必须用详情页 ActualMedia 的原图地址，否则画廊里会缩成一小块。
+    let url = cache[item.fileid];
     if (!url) {
       await pause(REQUEST_GAP_MS);
       const html = await requestText(`https://steamcommunity.com/sharedfiles/filedetails/?id=${item.fileid}`, fetchText, pause);
       url = largeImage(html);
+      const time = postedTime(html);
+      if (time) item.time = time;
     }
     nextCache[item.fileid] = url;
-    (shots[item.appid] ??= []).push({ url, desc: item.desc });
+    const shot = { url, desc: item.desc };
+    if (item.time) shot.time = item.time;
+    (shots[item.appid] ??= []).push(shot);
   }
   return { index: nextIndex, cache: nextCache, shots };
 }

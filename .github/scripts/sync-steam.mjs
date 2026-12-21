@@ -49,15 +49,22 @@ export function renderPage(html, games, shots) {
     return `<li><a class="vault-entry" href="https://store.steampowered.com/app/${game.appId}" target="_blank" rel="noopener noreferrer"><img class="vault-entry-thumb" src="${artRoot}/library_600x900.jpg" data-thumb-fallback="${artRoot}/header.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="vault-entry-name">${escapeHtml(game.name)}</span><span class="vault-entry-hours">${game.hours}</span></a></li>`;
   }).join('');
   let shotCount = 0;
-  const shotMarkup = Object.entries(shots).flatMap(([appId, list]) => {
+  // 按截图时间从新到旧排；没有 time 的旧数据保持原有顺序。
+  const orderedShots = Object.entries(shots).flatMap(([appId, list]) => {
     requireValue(/^\d+$/.test(appId) && Array.isArray(list), 'Invalid screenshot snapshot.');
+    return list.map(shot => ({ appId, shot }));
+  }).sort((a, b) => {
+    const at = a.shot.time ? Date.parse(a.shot.time) : NaN;
+    const bt = b.shot.time ? Date.parse(b.shot.time) : NaN;
+    if (!Number.isNaN(at) && !Number.isNaN(bt) && at !== bt) return bt - at;
+    return 0;
+  });
+  const shotMarkup = orderedShots.map(({ appId, shot }) => {
+    requireValue(typeof shot.desc === 'string', 'Invalid screenshot description.');
     const gameName = names.get(appId) ?? '';
-    return list.map(shot => {
-      requireValue(typeof shot.desc === 'string', 'Invalid screenshot description.');
-      shotCount++;
-      const alt = shot.desc || `${gameName || 'Steam'} 游戏截图`;
-      return `<figure class="vault-shot-item"><img class="vault-shot" src="${checkedShotUrl(shot.url)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">${gameName ? `<span class="vault-shot-game">${escapeHtml(gameName)}</span>` : ''}${shot.desc ? `<figcaption class="vault-shot-desc">${escapeHtml(shot.desc)}</figcaption>` : ''}</figure>`;
-    });
+    shotCount++;
+    const alt = shot.desc || `${gameName || 'Steam'} 游戏截图`;
+    return `<figure class="vault-shot-item"><img class="vault-shot" src="${checkedShotUrl(shot.url)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">${gameName ? `<span class="vault-shot-game">${escapeHtml(gameName)}</span>` : ''}${shot.desc ? `<figcaption class="vault-shot-desc">${escapeHtml(shot.desc)}</figcaption>` : ''}</figure>`;
   }).join('');
   requireValue(shotCount > 0, 'Steam screenshot gallery is empty; old page retained.');
   let result = replaceOnce(html, /(<ul class="vault-list" id="vault-list"[^>]*>)[\s\S]*?(<\/ul>)/, (_match, start, end) => start + gameMarkup + end, 'game list');
