@@ -172,7 +172,9 @@ export async function fetchScreenshotSnapshot({ steamId, index = [], cache = {},
   const shots = {};
   for (const item of nextIndex) {
     // 列表页背景图只是 200x112 缩略图，必须用详情页 ActualMedia 的原图地址，否则画廊里会缩成一小块。
-    let url = cache[item.fileid];
+    // 以 REFRESH:: 开头的缓存值是占位旧图，迫使这次重新抓详情页换成原图。
+    const cached = cache[item.fileid];
+    let url = typeof cached === 'string' && !cached.startsWith('REFRESH::') ? cached : undefined;
     if (!url) {
       await pause(REQUEST_GAP_MS);
       const html = await requestText(`https://steamcommunity.com/sharedfiles/filedetails/?id=${item.fileid}`, fetchText, pause);
