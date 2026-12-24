@@ -12,20 +12,27 @@ const requireValue = (condition, message) => { if (!condition) throw new Error(m
 export function refreshGames(previous, payload) {
   const response = payload?.response;
   requireValue(Array.isArray(response?.games) && response.games.length > 0 && response.game_count === response.games.length, 'Steam returned an empty or incomplete library; old data retained.');
-  const names = new Map(previous.steamLibrary.map(game => [game.appId, game.name]));
+  const previousByApp = new Map(previous.steamLibrary.map(game => [game.appId, game]));
   const seen = new Set();
   for (const game of response.games) {
     requireValue(Number.isSafeInteger(game.appid) && game.appid > 0 && !seen.has(game.appid), 'Steam returned an invalid or duplicate AppID.');
     requireValue(Number.isSafeInteger(game.playtime_forever) && game.playtime_forever >= 0 && typeof game.name === 'string' && game.name.trim().length > 0, 'Steam returned invalid game information.');
     seen.add(game.appid);
   }
-  const steamLibrary = [...response.games].sort((a, b) => b.playtime_forever - a.playtime_forever || a.appid - b.appid).map(game => ({
-    name: names.get(String(game.appid)) ?? game.name,
-    hours: `${Math.round(game.playtime_forever / 60)}h`,
-    appId: String(game.appid),
-    storeUrl: `https://store.steampowered.com/app/${game.appid}`,
-    imageUrl: `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${game.appid}/header.jpg`,
-  }));
+  const steamLibrary = [...response.games].sort((a, b) => b.playtime_forever - a.playtime_forever || a.appid - b.appid).map(game => {
+    const appId = String(game.appid);
+    const previousGame = previousByApp.get(appId);
+    const entry = {
+      name: previousGame?.name ?? game.name,
+      hours: `${Math.round(game.playtime_forever / 60)}h`,
+      appId,
+      storeUrl: `https://store.steampowered.com/app/${appId}`,
+      // Keep previously verified CDN URLs (some newer apps only expose hashed paths, not /apps/<id>/header.jpg).
+      imageUrl: previousGame?.imageUrl ?? `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${appId}/header.jpg`,
+    };
+    if (previousGame?.portraitUrl) entry.portraitUrl = previousGame.portraitUrl;
+    return entry;
+  });
   return { ...previous, steamLibrary };
 }
 
@@ -45,8 +52,9 @@ export function renderPage(html, games, shots) {
   const names = new Map(games.steamLibrary.map(game => [game.appId, game.name]));
   const gameMarkup = games.steamLibrary.map(game => {
     requireValue(/^\d+$/.test(game.appId) && /^\d+h$/.test(game.hours), 'Invalid local game snapshot.');
-    const artRoot = `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${game.appId}`;
-    return `<li><a class="vault-entry" href="https://store.steampowered.com/app/${game.appId}" target="_blank" rel="noopener noreferrer"><img class="vault-entry-thumb" src="${artRoot}/library_600x900.jpg" data-thumb-fallback="${artRoot}/header.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="vault-entry-name">${escapeHtml(game.name)}</span><span class="vault-entry-hours">${game.hours}</span></a></li>`;
+    const thumb = game.portraitUrl || game.imageUrl;
+    requireValue(typeof thumb === 'string' && thumb.startsWith('https://shared.akamai.steamstatic.com/') && typeof game.imageUrl === 'string' && game.imageUrl.startsWith('https://shared.akamai.steamstatic.com/'), 'Invalid game cover URL.');
+    return `<li><a class="vault-entry" href="https://store.steampowered.com/app/${game.appId}" target="_blank" rel="noopener noreferrer"><img class="vault-entry-thumb" src="${escapeHtml(thumb)}" data-thumb-fallback="${escapeHtml(game.imageUrl)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="vault-entry-name">${escapeHtml(game.name)}</span><span class="vault-entry-hours">${game.hours}</span></a></li>`;
   }).join('');
   let shotCount = 0;
   // 按截图时间从新到旧排；没有 time 的旧数据保持原有顺序。
