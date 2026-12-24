@@ -220,6 +220,13 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219740/header.jpg"
     },
     {
+      "name": "VRChat",
+      "hours": "60h",
+      "appId": "438100",
+      "storeUrl": "https://store.steampowered.com/app/438100",
+      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/header.jpg"
+    },
+    {
       "name": "森林",
       "hours": "59h",
       "appId": "242760",
@@ -239,13 +246,6 @@
       "appId": "1190460",
       "storeUrl": "https://store.steampowered.com/app/1190460",
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1190460/header.jpg"
-    },
-    {
-      "name": "VRChat",
-      "hours": "52h",
-      "appId": "438100",
-      "storeUrl": "https://store.steampowered.com/app/438100",
-      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/header.jpg"
     },
     {
       "name": "Muse Dash",
