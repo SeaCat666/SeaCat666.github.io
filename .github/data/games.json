@@ -178,7 +178,7 @@
     },
     {
       "name": "VRChat",
-      "hours": "75h",
+      "hours": "79h",
       "appId": "438100",
       "storeUrl": "https://store.steampowered.com/app/438100",
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/header.jpg",
@@ -1035,6 +1035,13 @@
       "storeUrl": "https://store.steampowered.com/app/518790",
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/518790/header.jpg",
       "portraitUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/518790/library_600x900.jpg"
+    },
+    {
+      "name": "VPet-Simulator",
+      "hours": "0h",
+      "appId": "1920960",
+      "storeUrl": "https://store.steampowered.com/app/1920960",
+      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1920960/header.jpg"
     },
     {
       "name": "消逝的光芒",
