@@ -153,20 +153,20 @@
       "portraitUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/588650/library_600x900.jpg"
     },
     {
-      "name": "波比的游戏时间",
-      "hours": "85h",
-      "appId": "1721470",
-      "storeUrl": "https://store.steampowered.com/app/1721470",
-      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1721470/header.jpg",
-      "portraitUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1721470/library_600x900.jpg"
-    },
-    {
       "name": "VRChat",
       "hours": "85h",
       "appId": "438100",
       "storeUrl": "https://store.steampowered.com/app/438100",
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/header.jpg",
       "portraitUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/library_600x900.jpg"
+    },
+    {
+      "name": "波比的游戏时间",
+      "hours": "85h",
+      "appId": "1721470",
+      "storeUrl": "https://store.steampowered.com/app/1721470",
+      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1721470/header.jpg",
+      "portraitUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1721470/library_600x900.jpg"
     },
     {
       "name": "巫师 3",
@@ -719,6 +719,13 @@
       "portraitUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2567870/library_600x900.jpg"
     },
     {
+      "name": "Half-Life: Alyx",
+      "hours": "4h",
+      "appId": "546560",
+      "storeUrl": "https://store.steampowered.com/app/546560",
+      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/546560/header.jpg"
+    },
+    {
       "name": "Poly Bridge",
       "hours": "4h",
       "appId": "367450",
@@ -1067,11 +1074,25 @@
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/407530/header.jpg"
     },
     {
+      "name": "Arizona Sunshine® VR 2",
+      "hours": "0h",
+      "appId": "1540210",
+      "storeUrl": "https://store.steampowered.com/app/1540210",
+      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1540210/header.jpg"
+    },
+    {
       "name": "小小梦魇 强化版",
       "hours": "0h",
       "appId": "2149010",
       "storeUrl": "https://store.steampowered.com/app/2149010",
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2149010/8f1da102713653906647c5024843479395be3394/header.jpg?t=1760951366"
+    },
+    {
+      "name": "Arizona Sunshine® VR Remake",
+      "hours": "0h",
+      "appId": "2897700",
+      "storeUrl": "https://store.steampowered.com/app/2897700",
+      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2897700/header.jpg"
     }
   ]
 }
