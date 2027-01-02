@@ -145,20 +145,20 @@
       "portraitUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/322330/library_600x900.jpg"
     },
     {
+      "name": "VRChat",
+      "hours": "92h",
+      "appId": "438100",
+      "storeUrl": "https://store.steampowered.com/app/438100",
+      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/header.jpg",
+      "portraitUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/library_600x900.jpg"
+    },
+    {
       "name": "死亡细胞",
       "hours": "89h",
       "appId": "588650",
       "storeUrl": "https://store.steampowered.com/app/588650",
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/588650/header.jpg",
       "portraitUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/588650/library_600x900.jpg"
-    },
-    {
-      "name": "VRChat",
-      "hours": "86h",
-      "appId": "438100",
-      "storeUrl": "https://store.steampowered.com/app/438100",
-      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/header.jpg",
-      "portraitUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/library_600x900.jpg"
     },
     {
       "name": "波比的游戏时间",
@@ -504,6 +504,13 @@
       "portraitUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1325860/library_600x900.jpg"
     },
     {
+      "name": "Half-Life: Alyx",
+      "hours": "12h",
+      "appId": "546560",
+      "storeUrl": "https://store.steampowered.com/app/546560",
+      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/546560/header.jpg"
+    },
+    {
       "name": "DEAD OR ALIVE Xtreme Venus Vacation",
       "hours": "12h",
       "appId": "958260",
@@ -717,13 +724,6 @@
       "storeUrl": "https://store.steampowered.com/app/2567870",
       "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2567870/header.jpg",
       "portraitUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2567870/library_600x900.jpg"
-    },
-    {
-      "name": "Half-Life: Alyx",
-      "hours": "4h",
-      "appId": "546560",
-      "storeUrl": "https://store.steampowered.com/app/546560",
-      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/546560/header.jpg"
     },
     {
       "name": "Poly Bridge",
